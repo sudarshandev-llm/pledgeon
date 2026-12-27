@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F4F7FC" />
+    <title>Privacy Policy — Pledgeon by Team Alum</title>
+    <meta
+      name="description"
+      content="Privacy Policy for Pledgeon, a calm study space and exam planner by Team Alum."
+    />
+    <link rel="canonical" href="https://pledgeon.vercel.app/privacy.html" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <style>
+      :root {
+        --paper: #f4f7fc;
+        --ink: #0b1538;
+        --muted: #52607d;
+        --line: #e1e8f5;
+        --accent: #0044e5;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+        background: var(--paper);
+        color: var(--ink);
+        line-height: 1.65;
+      }
+      .wrap {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 40px 20px 64px;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: var(--ink);
+        font-weight: 800;
+        font-size: 20px;
+        letter-spacing: -0.03em;
+      }
+      .brand img {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background: #fff;
+        border: 1px solid var(--line);
+      }
+      .card {
+        margin-top: 24px;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 32px;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 28px;
+        letter-spacing: -0.025em;
+      }
+      h2 {
+        margin: 28px 0 8px;
+        font-size: 18px;
+        letter-spacing: -0.015em;
+      }
+      p, li {
+        color: var(--muted);
+        font-size: 15px;
+      }
+      ul { padding-left: 20px; }
+      a { color: var(--accent); }
+      .meta {
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 20px;
+      }
+      .foot {
+        margin-top: 28px;
+        text-align: center;
+        font-size: 12px;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <a class="brand" href="/">
+        <img src="/pledgeon-logo.png" alt="Pledgeon logo" />
+        <span>Pledgeon</span>
+      </a>
+
+      <article class="card">
+        <h1>Privacy Policy</h1>
+        <p class="meta">Last updated: December 27, 2026 · Production by Team Alum</p>
+
+        <p>
+          Pledgeon (<a href="https://pledgeon.vercel.app/">pledgeon.vercel.app</a>) is a study planner and syllabus
+          tracker built by <strong>Team Alum</strong>. We collect only what is needed to sign you in, sync your study
+          progress, and keep the app reliable.
+        </p>
+
+        <h2>1. Information We Collect</h2>
+        <ul>
+          <li>
+            <strong>Account info (optional):</strong> If you sign in with Google or email/password via Supabase Auth, we
+            receive your display name and email solely to authenticate your account. Passwords are handled by Supabase
+            Auth and are never stored by the app.
+          </li>
+          <li>
+            <strong>Study data:</strong> Your selected exam, syllabus chapter progress, Smart Hub study plans, and
+            calendar events are stored in your account's Supabase database rows protected by PostgreSQL Row Level
+            Security (only you can read or modify them).
+          </li>
+          <li>
+            <strong>Basic usage analytics:</strong> Pledgeon records anonymous visit counts, click labels, active
+            session time, device type, and browser type so Team Alum can improve the app.
+          </li>
+        </ul>
+
+        <h2>2. Data Kept Strictly On Your Device</h2>
+        <ul>
+          <li>
+            <strong>My Enemy (distraction pledge):</strong> Your personal distraction pledge and daily check-ins are
+            stored <strong>only in your browser's local storage</strong>. They are never uploaded to our database and
+            never visible to administrators.
+          </li>
+          <li>
+            <strong>Admin visibility:</strong> Team Alum administrators can see only display names and aggregate usage
+            statistics — never user emails, private user IDs, or personal pledge text.
+          </li>
+        </ul>
+
+        <h2>3. Third-Party Services</h2>
+        <ul>
+          <li><strong>Supabase:</strong> Authentication and Row-Level-Security database hosting.</li>
+          <li><strong>Google OAuth:</strong> Optional sign-in using your Google account (basic profile and email).</li>
+          <li><strong>Vercel:</strong> Web hosting and delivery.</li>
+          <li>
+            <strong>Atlera Timer:</strong> Optional study timer handoff at
+            <a href="https://atlera-timer.vercel.app/">atlera-timer.vercel.app</a>, triggered only when you choose to
+            launch a timer session.
+          </li>
+        </ul>
+
+        <h2>4. Data Deletion</h2>
+        <p>
+          You can reset your local progress inside Pledgeon at any time, sign out to clear local session tokens, or
+          request account/data removal through <a href="https://team-alum.vercel.app/">Team Alum</a>.
+        </p>
+
+        <h2>5. Contact</h2>
+        <p>
+          Questions about this Privacy Policy? Reach out at
+          <a href="mailto:sudarshan.deve@gmail.com">sudarshan.deve@gmail.com</a> or visit
+          <a href="https://team-alum.vercel.app/">team-alum.vercel.app</a>.
+        </p>
+      </article>
+
+      <p class="foot">
+        © 2026 <strong>Pledgeon</strong> · Production by <strong>Team Alum</strong> ·
+        <a href="/terms.html">Terms of Service</a> · <a href="/">Back to Pledgeon</a>
+      </p>
+    </main>
+  </body>
+</html>
