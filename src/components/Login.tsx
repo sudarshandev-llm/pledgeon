@@ -2,7 +2,8 @@ import { useState, type CSSProperties, type FormEvent } from 'react'
 import { savePendingOnboarding, type AuthUser } from '../data/auth'
 import { examNames, exams, examSubjects, type Exam } from '../data/syllabus'
 import { getSupabase, isSupabaseConfigured } from '../services/supabaseClient'
-import GooglePickerModal, { GoogleMark } from './GooglePickerModal'
+import GooglePickerModal from './GooglePickerModal'
+import GoogleSignInButton from './GoogleSignInButton'
 import { HeroArt, Icon, Logo } from './Icons'
 import { card, outline, primary } from './UI'
 
@@ -498,15 +499,26 @@ export default function Login({
                   </div>
 
                   <div className="space-y-2.5">
-                    <button
-                      type="button"
+                    <GoogleSignInButton
+                      text="continue_with"
                       disabled={busy}
-                      onClick={() => void startGoogleOAuth(false)}
-                      className={`${outline} min-h-11 w-full hover:border-tint-strong disabled:opacity-60`}
-                    >
-                      <GoogleMark size={18} />
-                      Continue with Google
-                    </button>
+                      onFallbackClick={() => void startGoogleOAuth(false)}
+                      onError={(msg) => setError(msg)}
+                      onSignedIn={(supaUser) => {
+                        const meta = supaUser.user_metadata ?? {}
+                        const metaExam = typeof meta.preferred_exam === 'string' ? meta.preferred_exam : ''
+                        if ((exams as readonly string[]).includes(metaExam)) {
+                          const metaName =
+                            (typeof meta.full_name === 'string' && meta.full_name.trim()) ||
+                            (typeof meta.name === 'string' && meta.name.trim()) ||
+                            nameFromEmail(supaUser.email || 'student@pledgeon.app')
+                          onAuth(
+                            { id: supaUser.id, name: metaName, email: supaUser.email || '', isGuest: false },
+                            metaExam as Exam,
+                          )
+                        }
+                      }}
+                    />
                     <button
                       type="button"
                       disabled={busy}
@@ -755,16 +767,30 @@ export default function Login({
                         <span className="h-px flex-1 bg-line" />
                       </div>
 
-                      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                        <button
-                          type="button"
+                      <div className="space-y-2">
+                        <GoogleSignInButton
+                          text="signup_with"
                           disabled={busy}
-                          onClick={() => void startGoogleOAuth(true)}
-                          className={`${outline} min-h-11 w-full text-xs hover:border-tint-strong disabled:opacity-60`}
-                        >
-                          <GoogleMark size={16} />
-                          Google
-                        </button>
+                          onFallbackClick={() => void startGoogleOAuth(true)}
+                          onError={(msg) => setError(msg)}
+                          onSignedIn={async (supaUser) => {
+                            const finalName =
+                              trimmedName ||
+                              (typeof supaUser.user_metadata?.full_name === 'string' &&
+                                supaUser.user_metadata.full_name.trim()) ||
+                              nameFromEmail(supaUser.email || 'student@pledgeon.app')
+                            const supabase = await getSupabase()
+                            if (supabase) {
+                              await supabase.auth.updateUser({
+                                data: { full_name: finalName, preferred_exam: preferredExam },
+                              })
+                            }
+                            onAuth(
+                              { id: supaUser.id, name: finalName, email: supaUser.email || '', isGuest: false },
+                              preferredExam,
+                            )
+                          }}
+                        />
                         <button
                           type="button"
                           disabled={busy}
@@ -772,7 +798,7 @@ export default function Login({
                           className={`${outline} min-h-11 w-full text-xs disabled:opacity-60`}
                         >
                           <Icon name="user" size={15} className="text-deep" />
-                          Guest mode
+                          Continue in guest mode
                         </button>
                       </div>
                     </form>
