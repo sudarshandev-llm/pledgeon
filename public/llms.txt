@@ -1,0 +1,29 @@
+# Pledgeon
+
+> Pledgeon is a calm, focused study space, syllabus tracker, and rapid exam planner built by Team Alum for school and competitive exam students.
+
+- Live URL: https://pledgeon.vercel.app/
+- Companion Timer: https://atlera-timer.vercel.app/
+- Organization: https://team-alum.vercel.app/
+- Source Code: https://github.com/sudarshandev-llm/pledgeon
+
+## Supported Exams
+- 9th Std (Mathematics, Science, English, Social Science)
+- 10th Std (Mathematics, Science, English, Social Science)
+- 11th JEE (Mathematics, Physics, Chemistry)
+- 12th JEE (Mathematics, Physics, Chemistry)
+- NEET (Biology, Physics, Chemistry)
+- CUET (Mathematics, English, General Test)
+- CLAT (English, Legal Reasoning, Logical Reasoning)
+- NATA (Mathematics, Drawing, Aptitude)
+- NDA (Mathematics, English, General Test)
+
+## Core Features
+- Step-by-step syllabus mastery tracker (Notes, Lecture, Formula, Questions, PYQ)
+- Smart Hub instant exam-tomorrow planner with automatic weighted time allocation
+- Monthly study calendar linked to studied days and exam dates
+- Daily tasklist, honest streak tracker, and Minecraft-inspired advancements
+- Two-way integration with Atlera Timer for distraction-free focus sessions
+- Google OAuth and email/password authentication with Supabase cloud sync
+- Privacy-first design: My Enemy distraction pledge stays strictly on the student's device
+- Classic and Minecraft Cherry Blossom themes with Android-friendly layout

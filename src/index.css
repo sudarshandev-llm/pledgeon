@@ -1,0 +1,405 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Press+Start+2P&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-pixel: 'Press Start 2P', monospace;
+  --color-paper: #F4F7FC;
+  --color-ink: #0B1538;
+  --color-muted: #52607D;
+  --color-line: #E1E8F5;
+  --color-accent: #1D4ED8;
+  --color-deep: #0033B3;
+  --color-primary: #0044E5;
+  --color-tint: #ECF2FF;
+  --color-tint-strong: #D9E5FF;
+  --color-pane: #FAFBFD;
+  --color-mint: #DDF4EA;
+  --ease-liquid: cubic-bezier(.22, 1.24, .4, 1);
+  --animate-glide: glide 300ms cubic-bezier(.2,.75,.25,1) both;
+  --animate-rise: rise 300ms cubic-bezier(.2,.75,.25,1) both;
+  --animate-pop: pop 360ms var(--ease-liquid) both;
+  --animate-liquid: liquid 380ms cubic-bezier(.2,.7,.3,1) both;
+  --animate-flicker: flicker 1.9s ease-in-out infinite;
+  --animate-flicker-inner: flicker-inner 1.35s ease-in-out infinite;
+  --animate-ember: ember 2.4s ease-out infinite;
+}
+
+@keyframes glide {
+  from { opacity: 0; transform: translate3d(var(--enter-x, 0px), 7px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translate3d(0, 12px, 0) scale(.98); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes pop {
+  0% { transform: scale(.85); }
+  62% { transform: translateY(-2px) scale(1.13); }
+  100% { transform: scale(1); }
+}
+@keyframes liquid {
+  0% { transform: scale(.98); border-radius: 16px; }
+  45% { transform: scale(var(--stretch-x, 1.08), var(--stretch-y, .94)); border-radius: 22px 11px; }
+  100% { transform: scale(1); border-radius: 14px; }
+}
+@keyframes flicker {
+  0%, 100% { transform: scale(1, 1) skewX(0deg); }
+  22% { transform: scale(1.03, 0.96) skewX(-2deg); }
+  48% { transform: scale(0.97, 1.05) skewX(1.6deg); }
+  74% { transform: scale(1.02, 0.98) skewX(-1deg); }
+}
+@keyframes flicker-inner {
+  0%, 100% { transform: scale(1, 1) translateY(0); }
+  30% { transform: scale(0.94, 1.06) translateY(-0.5px); }
+  65% { transform: scale(1.05, 0.95) translateY(0.4px); }
+}
+@keyframes ember {
+  0% { transform: translate(0, 2px) scale(0.6); opacity: 0; }
+  25% { opacity: 0.95; }
+  100% { transform: translate(var(--ember-x, 2px), -10px) scale(0.2); opacity: 0; }
+}
+
+.pledgeon-canvas {
+  background-image:
+    radial-gradient(circle at 10% 0%, rgba(217, 229, 255, 0.42) 0%, transparent 45%),
+    radial-gradient(circle at 95% 4%, rgba(221, 244, 234, 0.28) 0%, transparent 40%);
+}
+
+/* Minecraft Cherry Blossom theme tokens */
+:root[data-theme='cherry'] {
+  --color-paper: #FFF7FA;
+  --color-ink: #261320;
+  --color-muted: #6E4A5F;
+  --color-line: #F1D3E0;
+  --color-accent: #DF4B86;
+  --color-deep: #A6265B;
+  --color-primary: #D93B7A;
+  --color-tint: #FFEBF2;
+  --color-tint-strong: #FFD6E6;
+  --color-pane: #FFF9FB;
+  --color-mint: #DDF4EA;
+}
+
+:root[data-theme='cherry'] .pledgeon-canvas {
+  background: var(--color-paper);
+}
+
+:root[data-theme='cherry'] .bg-white {
+  background-color: rgba(255, 255, 255, 0.84);
+}
+
+:root[data-theme='cherry'] .backdrop-blur-md,
+:root[data-theme='cherry'] .backdrop-blur-sm {
+  background-color: rgba(255, 249, 251, 0.78);
+}
+
+@media (min-width: 768px) {
+  :root[data-theme='cherry'] main section,
+  :root[data-theme='cherry'] main .rounded-2xl.bg-white {
+    background-color: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+}
+
+/* Authentic 9-slice Minecraft GUI message box & 3D pixel buttons */
+@keyframes mc-pop-in {
+  0% { transform: scale(0.76) translateY(8px); opacity: 0; }
+  50% { transform: scale(0.92) translateY(4px); opacity: 0.75; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.mc-backdrop {
+  background: rgba(0, 0, 0, 0.65);
+}
+
+.mc-panel {
+  font-family: var(--font-pixel);
+  border-radius: 0;
+  border: 4px solid #000000;
+  animation: mc-pop-in 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.mc-panel--classic {
+  background: #C6C6C6;
+  box-shadow: inset 4px 4px 0 #FFFFFF, inset -4px -4px 0 #555555;
+}
+
+.mc-panel--dark {
+  background: #212121;
+  box-shadow: inset 4px 4px 0 #555555, inset -4px -4px 0 #111111;
+}
+
+.mc-title--classic {
+  color: #3F3F3F;
+  text-shadow: 2px 2px 0 #FFFFFF;
+}
+
+.mc-title--dark {
+  color: #FFFF55;
+  text-shadow: 2px 2px 0 #3F3F00;
+}
+
+.mc-body--classic {
+  color: #212121;
+  line-height: 1.8;
+}
+
+.mc-body--dark {
+  color: #FFFFFF;
+  line-height: 1.8;
+}
+
+.mc-btn {
+  font-family: var(--font-pixel);
+  border-radius: 0;
+  border: 3px solid #000000;
+  background: #7E7E7E;
+  box-shadow: inset 3px 3px 0 #B8B8B8, inset -3px -3px 0 #4A4A4A;
+  color: #FFFFFF;
+  text-shadow: 2px 2px 0 #3F3F3F;
+  transition: background-color 140ms ease, box-shadow 120ms ease;
+  cursor: pointer;
+}
+
+.mc-btn:hover {
+  background: #6C7BB5;
+  box-shadow: inset 3px 3px 0 #9BA9DB, inset -3px -3px 0 #3D4975;
+}
+
+.mc-btn:active {
+  box-shadow: inset 3px 3px 0 #4A4A4A, inset -3px -3px 0 #B8B8B8;
+  transform: none;
+}
+
+.mc-btn:hover:active {
+  box-shadow: inset 3px 3px 0 #3D4975, inset -3px -3px 0 #9BA9DB;
+}
+
+.mc-btn > span {
+  display: inline-block;
+}
+
+.mc-btn:active > span {
+  transform: translateY(2px);
+}
+
+.mc-slot {
+  border-radius: 0;
+  border: 3px solid #000000;
+  box-shadow: inset 3px 3px 0 #373737, inset -3px -3px 0 #FFFFFF;
+  background: #8B8B8B;
+}
+
+.mc-panel--dark .mc-slot {
+  box-shadow: inset 3px 3px 0 #111111, inset -3px -3px 0 #555555;
+  background: #333333;
+}
+
+/* Authentic top-right Minecraft toast notifications (enhanced 9-slice bevel + hover pause + glint) */
+@keyframes mc-toast-in {
+  0% { transform: translate3d(110%, 0, 0) scale(0.96); opacity: 0; }
+  100% { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+}
+
+@keyframes mc-toast-out {
+  0% { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+  100% { transform: translate3d(110%, 0, 0) scale(0.96); opacity: 0; }
+}
+
+@keyframes mc-toast-drain {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+@keyframes mc-toast-glint {
+  0% { transform: translate3d(-140%, 0, 0) skewX(-18deg); opacity: 0; }
+  20% { opacity: 0.16; }
+  55% { transform: translate3d(340%, 0, 0) skewX(-18deg); opacity: 0; }
+  100% { transform: translate3d(340%, 0, 0) skewX(-18deg); opacity: 0; }
+}
+
+.mc-toast {
+  font-family: var(--font-pixel);
+  border-radius: 2px;
+  cursor: pointer;
+  will-change: transform, opacity;
+  transition: background-color 180ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mc-toast--enter {
+  animation: mc-toast-in 420ms cubic-bezier(0.22, 1.15, 0.36, 1) both;
+}
+
+.mc-toast--exit {
+  animation: mc-toast-out 280ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+.mc-toast--dark {
+  background: linear-gradient(180deg, #2B2B2B 0%, #1F1F1F 100%);
+  border: 3px solid #000000;
+  box-shadow:
+    inset 3px 3px 0 #636363,
+    inset -3px -3px 0 #101010,
+    0 12px 28px -8px rgba(0, 0, 0, 0.58);
+}
+
+.mc-toast--dark:hover {
+  background: linear-gradient(180deg, #333333 0%, #242424 100%);
+}
+
+.mc-toast--light {
+  background: linear-gradient(180deg, #F5F5F5 0%, #E2E2E2 100%);
+  border: 3px solid #000000;
+  box-shadow:
+    inset 3px 3px 0 #FFFFFF,
+    inset -3px -3px 0 #A8A8A8,
+    0 12px 28px -8px rgba(11, 21, 56, 0.3);
+}
+
+.mc-toast--light:hover {
+  background: linear-gradient(180deg, #FFFFFF 0%, #EAEAEA 100%);
+}
+
+.mc-toast-icon--dark {
+  background: radial-gradient(circle, rgba(250, 204, 21, 0.18) 0%, #161616 76%);
+  border: 2px solid #000000;
+  box-shadow: inset 2px 2px 0 #0F0F0F, inset -2px -2px 0 #4A4A4A;
+}
+
+.mc-toast-icon--light {
+  background: #DCDCDC;
+  border: 2px solid #000000;
+  box-shadow: inset 2px 2px 0 #9E9E9E, inset -2px -2px 0 #FFFFFF;
+}
+
+.mc-toast-corner {
+  position: absolute;
+  top: -7px;
+  left: -7px;
+  background: #FFFFFF;
+  border: 2px solid #000000;
+}
+
+.mc-toast-glint {
+  position: absolute;
+  inset: 0;
+  width: 38%;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 160, 0.35), transparent);
+  animation: mc-toast-glint 2.6s ease-out 0.25s 1 both;
+}
+
+.mc-toast-title--adv {
+  color: #FFFF55;
+  text-shadow: 2px 2px 0 #3F3F00;
+}
+
+.mc-toast-sub--adv {
+  color: #FFFFFF;
+  text-shadow: 1.5px 1.5px 0 #111111;
+}
+
+.mc-toast-title--rem {
+  color: #7E22CE;
+  text-shadow: 1px 1px 0 #FFFFFF;
+}
+
+.mc-toast-sub--rem {
+  color: #1F1F1F;
+}
+
+.mc-toast-timer {
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  bottom: 2px;
+  height: 3px;
+  transform-origin: left center;
+  animation-name: mc-toast-drain;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+.mc-toast-timer--adv {
+  background: linear-gradient(90deg, #FACC15, #F97316);
+}
+
+.mc-toast-timer--rem {
+  background: linear-gradient(90deg, #A855F7, #7E22CE);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mc-panel,
+  .mc-toast,
+  .mc-toast-glint,
+  .mc-toast-timer {
+    animation: none;
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    overscroll-behavior-y: contain;
+  }
+
+  ::selection {
+    background: var(--color-tint-strong);
+    color: var(--color-deep);
+  }
+
+  button,
+  select,
+  summary {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  select {
+    appearance: none;
+    -webkit-appearance: none;
+  }
+
+  button {
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, scale 160ms var(--ease-liquid);
+  }
+
+  button:active {
+    scale: .97;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid var(--color-deep);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+
+    button:active {
+      scale: none;
+    }
+  }
+}

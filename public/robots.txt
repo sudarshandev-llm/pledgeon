@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pledgeon.vercel.app/sitemap.xml
