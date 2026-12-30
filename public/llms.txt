@@ -22,8 +22,8 @@
 - Step-by-step syllabus mastery tracker (Notes, Lecture, Formula, Questions, PYQ)
 - Smart Hub instant exam-tomorrow planner with automatic weighted time allocation
 - Monthly study calendar linked to studied days and exam dates
-- Daily tasklist, honest streak tracker, and Minecraft-inspired advancements
+- Daily tasklist, honest streak tracker, and blocky retro advancements
 - Two-way integration with Atlera Timer for distraction-free focus sessions
 - Google OAuth and email/password authentication with Supabase cloud sync
 - Privacy-first design: My Enemy distraction pledge stays strictly on the student's device
-- Classic and Minecraft Cherry Blossom themes with Android-friendly layout
+- Classic and Cherry Blossom themes with Android-friendly layout

@@ -1,8 +1,6 @@
 const SOUND_KEY = 'pledgeon:mc-sound:v1'
-const LEVEL_UP_URL = '/sounds/minecraft-level-up.mp3'
 
 let audioCtx: AudioContext | null = null
-let levelUpAudio: HTMLAudioElement | null = null
 
 function getContext(): AudioContext | null {
   try {
@@ -15,19 +13,6 @@ function getContext(): AudioContext | null {
       void audioCtx.resume()
     }
     return audioCtx
-  } catch {
-    return null
-  }
-}
-
-function getLevelUpAudio(): HTMLAudioElement | null {
-  try {
-    if (!levelUpAudio) {
-      levelUpAudio = new Audio(LEVEL_UP_URL)
-      levelUpAudio.preload = 'auto'
-      levelUpAudio.volume = 0.85
-    }
-    return levelUpAudio
   } catch {
     return null
   }
@@ -83,27 +68,15 @@ function playFallbackChime(): void {
 }
 
 /**
- * Plays the user-selected Minecraft Level Up sound (/sounds/minecraft-level-up.mp3).
+ * Plays an original synthesized Web Audio level-up chime.
  */
 export function playAdvancementSound(): void {
   if (!isMcSoundEnabled()) return
-  const audio = getLevelUpAudio()
-  if (!audio) {
-    playFallbackChime()
-    return
-  }
-  try {
-    audio.currentTime = 0
-    void audio.play().catch(() => {
-      playFallbackChime()
-    })
-  } catch {
-    playFallbackChime()
-  }
+  playFallbackChime()
 }
 
 /**
- * Soft XP-orb reminder chime.
+ * Soft synthesized reminder chime.
  */
 export function playReminderSound(): void {
   if (!isMcSoundEnabled()) return
@@ -130,7 +103,7 @@ export function playReminderSound(): void {
 }
 
 /**
- * Crisp woody Minecraft GUI button click.
+ * Crisp synthesized UI button click.
  */
 export function playClickSound(): void {
   if (!isMcSoundEnabled()) return
